@@ -2,6 +2,11 @@ name: Install UI Agent Skills
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - .github/workflows/install-ui-agent-skills.yml
 
 permissions:
   contents: write
