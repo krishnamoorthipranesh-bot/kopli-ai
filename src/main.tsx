@@ -1217,24 +1217,9 @@ function App() {
         password: authPassword
       }));
       if (!result.user) {
-        if (registering && result.message) {
-          setRegistering(false);
-          setPendingVerification(true);
-          setAuthPassword("");
-          setAuthPasswordConfirmation("");
-          setAuthMessage(result.message);
-          try {
-            const delivery = await request<{ message: string }>("/api/auth/resend-verification", jsonRequest("POST", { email: authEmail }));
-            setAuthMessage(delivery.message || "Verification email sent. Check your inbox.");
-          } catch (deliveryError) {
-            setAuthError(errorText(deliveryError));
-          }
-          return;
-        }
         throw new Error("The account service returned an incomplete sign-in response.");
       }
       setUser(result.user);
-      setPendingVerification(false);
       try { sessionStorage.removeItem("kopli.auth-choice"); } catch {}
       setActiveId(null);
       setMessages([]);
