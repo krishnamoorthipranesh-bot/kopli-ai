@@ -13,19 +13,19 @@ jobs:
       - name: Check out FRIDAY AI
         uses: actions/checkout@v4
         with:
-          ref: chore/install-ui-agent-skills
+          ref: master
       - name: Check out upstream skills
         uses: actions/checkout@v4
         with:
           repository: emilkowalski/skills
           ref: main
-          path: /tmp/ui-skills-upstream
+          path: ui-skills-upstream
       - name: Vendor the 20 UI skills
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p .agents/skills
-          for skill_file in /tmp/ui-skills-upstream/skills/*/SKILL.md; do
+          for skill_file in ui-skills-upstream/skills/*/SKILL.md; do
             skill_name="$(basename "$(dirname "$skill_file")")"
             if [[ "$skill_name" == "write-swift" ]]; then
               continue
